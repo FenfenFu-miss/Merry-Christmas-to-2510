@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030812">
+<title>冬日来信 · 致 2510 班</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#030812;
+  --ice:#eaf4ff;
+  --frost:#9ec4ff;
+  --glow:rgba(150,200,255,.55);
+  --serif:"Noto Serif SC","Songti SC","STSong","Source Han Serif SC","SimSun",serif;
+  --sans:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --script:"Snell Roundhand","Apple Chancery","Segoe Script","Lucida Handwriting","Brush Script MT","Z003",cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--ice);font-family:var(--sans)}
+body{position:fixed;inset:0}
+
+/* ---------- 背景层 ---------- */
+.bg{position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(70% 55% at 50% 108%,#10264a 0%,rgba(16,38,74,0) 70%),
+    radial-gradient(50% 40% at 12% 8%,rgba(40,70,140,.35),transparent 70%),
+    radial-gradient(45% 38% at 90% 20%,rgba(40,110,150,.22),transparent 70%),
+    linear-gradient(180deg,#02050d 0%,#050d1f 55%,#071428 100%);}
+.aurora{position:fixed;inset:-10%;z-index:1;opacity:0;transition:opacity 3.2s ease;pointer-events:none;filter:blur(36px);
+  background:
+    radial-gradient(40% 30% at 22% 30%,rgba(90,150,255,.30),transparent 70%),
+    radial-gradient(36% 30% at 78% 58%,rgba(70,225,235,.20),transparent 70%),
+    radial-gradient(34% 26% at 50% 92%,rgba(160,130,255,.22),transparent 70%);
+  animation:drift 22s ease-in-out infinite alternate}
+body.s-bless .aurora{opacity:1}
+@keyframes drift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.08)}}
+canvas{position:fixed;inset:0;z-index:2;display:block}
+.vig{position:fixed;inset:0;z-index:3;pointer-events:none;
+  background:radial-gradient(120% 95% at 50% 50%,transparent 55%,rgba(0,3,10,.65) 100%)}
+
+/* ---------- 顶栏 ---------- */
+.top{position:fixed;z-index:10;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;
+  padding:calc(env(safe-area-inset-top,0px) + 16px) max(22px,env(safe-area-inset-right,0px)) 0 max(22px,env(safe-area-inset-left,0px));
+  pointer-events:none}
+.brand{font-family:var(--serif);font-size:15px;letter-spacing:.18em;color:rgba(234,244,255,.88);text-shadow:0 0 14px var(--glow)}
+.ctrl{display:flex;gap:6px;pointer-events:auto}
+.link{appearance:none;border:0;background:none;color:rgba(234,244,255,.72);font:inherit;font-size:13px;letter-spacing:.12em;
+  padding:8px 10px;border-radius:10px;cursor:pointer;transition:color .3s,background .3s}
+.link:hover,.link:focus-visible{color:#fff;background:rgba(160,200,255,.12);outline:none}
+
+/* ---------- 标题 ---------- */
+.hero{position:fixed;z-index:6;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 9vh);text-align:center;pointer-events:none;
+  opacity:0;transform:translateY(14px);transition:opacity 2.6s ease,transform 2.6s cubic-bezier(.2,.8,.2,1),filter 2.6s ease;filter:blur(6px)}
+.hero.show{opacity:1;transform:none;filter:none}
+body.s-burst .hero{opacity:0;transform:translateY(-26px) scale(.96);filter:blur(8px);transition-duration:1.3s}
+.hero h1{font-family:var(--script);font-weight:400;font-size:clamp(44px,8.2vw,96px);line-height:1.05;letter-spacing:.01em;
+  background:linear-gradient(100deg,#9fc7ff 0%,#ffffff 38%,#cfe6ff 55%,#8fb8ff 100%);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 18px rgba(140,190,255,.45));animation:shimmer 7s linear infinite}
+@keyframes shimmer{from{background-position:120% 0}to{background-position:-100% 0}}
+.hero p{margin-top:12px;font-family:var(--serif);font-size:clamp(14px,2.1vw,19px);letter-spacing:.42em;padding-left:.42em;color:rgba(214,232,255,.82)}
+
+/* ---------- 开始按钮 ---------- */
+.start{position:fixed;z-index:10;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 6.5vh);transform:translate(-50%,16px);
+  opacity:0;pointer-events:none;transition:opacity 1.4s ease,transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.start.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.start button{appearance:none;cursor:pointer;color:#f2f8ff;font-family:var(--serif);font-size:16px;letter-spacing:.38em;padding:15px 34px 15px calc(34px + .38em);
+  border-radius:999px;border:1px solid rgba(200,225,255,.38);
+  background:linear-gradient(135deg,rgba(170,210,255,.22),rgba(110,150,230,.08));
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:0 0 0 0 rgba(150,200,255,.35),0 12px 40px rgba(20,50,120,.4),inset 0 1px 0 rgba(255,255,255,.3);
+  animation:ping 2.8s ease-out infinite;transition:transform .3s,border-color .3s}
+.start button:hover{transform:translateY(-2px);border-color:rgba(230,243,255,.7)}
+.start button:focus-visible{outline:2px solid #cfe6ff;outline-offset:4px}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(150,200,255,.38),0 12px 40px rgba(20,50,120,.4),inset 0 1px 0 rgba(255,255,255,.3)}
+  70%,100%{box-shadow:0 0 0 22px rgba(150,200,255,0),0 12px 40px rgba(20,50,120,.4),inset 0 1px 0 rgba(255,255,255,.3)}}
+
+/* ---------- 祝福弹窗 ---------- */
+.stage{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.wrap{position:absolute;pointer-events:auto;cursor:pointer;opacity:0;will-change:transform,opacity}
+.wrap.in{animation:pop 1s cubic-bezier(.2,.9,.25,1.08) forwards}
+.wrap.out{animation:out .75s ease forwards;pointer-events:none}
+@keyframes pop{
+  0%{opacity:0;transform:translateY(30px) scale(.55) rotate(var(--r));filter:blur(12px)}
+  55%{opacity:1;filter:blur(0)}
+  100%{opacity:1;transform:translateY(0) scale(1) rotate(var(--r));filter:blur(0)}}
+@keyframes out{
+  from{opacity:1;transform:translateY(0) scale(1) rotate(var(--r));filter:blur(0)}
+  to{opacity:0;transform:translateY(-18px) scale(.86) rotate(var(--r));filter:blur(9px)}}
+.card{position:relative;padding:14px 16px 15px;border-radius:18px;
+  background:linear-gradient(140deg,rgba(190,220,255,.17),rgba(110,150,225,.06) 60%,rgba(190,220,255,.1));
+  border:1px solid rgba(200,225,255,.27);
+  -webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%);
+  box-shadow:0 12px 40px rgba(10,30,90,.38),inset 0 1px 0 rgba(255,255,255,.26);
+  animation:float 5.5s ease-in-out infinite alternate;animation-delay:var(--fd,0s);
+  transition:opacity 1s ease,filter 1s ease}
+@keyframes float{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
+.card::after{content:"";position:absolute;left:14px;right:14px;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);opacity:.7}
+.tag{display:block;font-size:11px;letter-spacing:.16em;color:var(--frost);margin-bottom:7px;opacity:.9}
+.txt{font-family:var(--serif);font-size:clamp(14px,1.18vw + 8px,17px);line-height:1.62;color:#f1f7ff;text-shadow:0 0 14px rgba(130,180,255,.35)}
+.stage.finale .wrap:not(.final) .card{opacity:.2;filter:blur(1.6px)}
+
+.wrap.final{inset:0;display:flex;align-items:center;justify-content:center;cursor:default;pointer-events:none}
+.wrap.final.in{animation:popFinal 1.6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes popFinal{from{opacity:0;transform:scale(.86);filter:blur(14px)}to{opacity:1;transform:none;filter:blur(0)}}
+.big{pointer-events:auto;width:min(88vw,540px);text-align:center;padding:34px clamp(20px,5vw,44px) 30px;border-radius:28px;
+  background:linear-gradient(150deg,rgba(200,226,255,.2),rgba(100,140,220,.07) 60%,rgba(200,226,255,.12));
+  border:1px solid rgba(210,232,255,.4);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:0 0 90px rgba(110,170,255,.28),0 24px 70px rgba(5,20,70,.55),inset 0 1px 0 rgba(255,255,255,.35);
+  animation:none}
+.big::after{display:none}
+.fin-script{font-family:var(--script);font-size:clamp(44px,10vw,70px);line-height:1.1;
+  background:linear-gradient(100deg,#9fc7ff,#fff 45%,#bcd9ff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 16px rgba(140,190,255,.5))}
+.fin-to{margin-top:14px;font-family:var(--serif);font-size:clamp(15px,3.6vw,19px);letter-spacing:.3em;padding-left:.3em;color:#e4f0ff}
+.fin-msg{margin:18px auto 0;max-width:24em;font-family:var(--serif);font-size:clamp(14px,3.3vw,16px);line-height:2;color:rgba(228,240,255,.88)}
+.fin-sign{margin-top:22px;font-family:var(--script);font-size:clamp(24px,5.4vw,32px);color:#cfe4ff;text-shadow:0 0 16px rgba(130,180,255,.55)}
+.fin-act{margin-top:22px;display:flex;justify-content:center;gap:10px}
+.pill{appearance:none;cursor:pointer;font:inherit;font-size:14px;letter-spacing:.2em;color:#eaf4ff;padding:10px 22px 10px calc(22px + .2em);border-radius:999px;
+  border:1px solid rgba(200,225,255,.38);background:rgba(170,210,255,.12);transition:background .3s,transform .3s}
+.pill:hover,.pill:focus-visible{background:rgba(170,210,255,.26);transform:translateY(-1px);outline:none}
+
+@media (max-width:560px){
+  .brand{font-size:13px}
+  .hero{top:calc(env(safe-area-inset-top,0px) + 11vh)}
+}
+@media (prefers-reduced-motion:reduce){
+  .card,.aurora,.hero h1,.start button{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="aurora"></div>
+<canvas id="c"></canvas>
+<div class="vig"></div>
+
+<div class="top">
+  <div class="brand">冬日来信 · 2510</div>
+  <div class="ctrl">
+    <button class="link" id="replay" type="button">重播</button>
+    <button class="link" id="music" type="button">音乐 · 关</button>
+  </div>
+</div>
+
+<header class="hero" id="hero">
+  <h1>Christmas Wishes</h1>
+  <p>致 2510 班全体成员</p>
+</header>
+
+<div class="start" id="start"><button type="button" id="startBtn">开启祝福</button></div>
+<div class="stage" id="stage"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* =====================================================
+   基础工具
+===================================================== */
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const TAU = Math.PI * 2;
+const rand = (a, b) => a + Math.random() * (b - a);
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const easeInOut = x => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const easeOutBack = x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+
+let W = 0, H = 0, DPR = 1, ppu = 100, f = 600, cx = 0, cy = 0;
+const CAM = 6.2;
+
+function glowSprite(r, g, b, size) {
+  size = size || 64;
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const g2 = c.getContext('2d');
+  const gr = g2.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  gr.addColorStop(0, 'rgba(' + r + ',' + g + ',' + b + ',1)');
+  gr.addColorStop(.22, 'rgba(' + r + ',' + g + ',' + b + ',.6)');
+  gr.addColorStop(.55, 'rgba(' + r + ',' + g + ',' + b + ',.14)');
+  gr.addColorStop(1, 'rgba(' + r + ',' + g + ',' + b + ',0)');
+  g2.fillStyle = gr;
+  g2.fillRect(0, 0, size, size);
+  return c;
+}
+const spWhite = glowSprite(236, 246, 255);
+const spBlue = glowSprite(140, 190, 255);
+const spRed = glowSprite(255, 72, 94);
+const spGold = glowSprite(255, 206, 122);
+const spSilver = glowSprite(205, 232, 255);
+
+/* =====================================================
+   树的几何
+===================================================== */
+const TREE_H = 3.2, Y0 = -1.55, R0 = 1.28, GY = Y0 - 0.04;
+const SPIRAL_TURNS = 6.5;
+function radiusAt(u) { // u: 0 顶 → 1 底
+  return R0 * Math.pow(u, 0.92) * (1 + 0.055 * Math.sin(u * 34));
+}
+
+/* ---- 粒子树 ---- */
+let N = 0, GN = 0;
+let tx, ty, tz, sx0, sy0, sz0, dly, dur, psz, pph, pex, pey, pez, pbig;
+const BCOL = ['rgb(246,251,255)', 'rgb(176,214,255)', 'rgb(140,232,244)', 'rgb(196,184,255)', 'rgb(255,222,160)'];
+const BALPHA = [.95, .9, .8, .8, .85];
+const BWEIGHT = [.38, .32, .16, .10, .04];
+let bs = [0, 0, 0, 0, 0, 0];
+
+function buildTree() {
+  const area = W * H;
+  N = Math.round(clamp(area / 230, 3200, 9500));
+  GN = Math.round(N * 0.34);
+  tx = new Float32Array(N); ty = new Float32Array(N); tz = new Float32Array(N);
+  sx0 = new Float32Array(N); sy0 = new Float32Array(N); sz0 = new Float32Array(N);
+  dly = new Float32Array(N); dur = new Float32Array(N); psz = new Float32Array(N); pph = new Float32Array(N);
+  pex = new Float32Array(N); pey = new Float32Array(N); pez = new Float32Array(N);
+  pbig = new Uint8Array(N);
+  let idx = 0;
+  bs[0] = 0;
+  for (let b = 0; b < 5; b++) {
+    const cnt = b === 4 ? N - idx : Math.round(N * BWEIGHT[b]);
+    for (let k = 0; k < cnt && idx < N; k++, idx++) {
+      const i = idx;
+      const u = Math.sqrt(Math.random());
+      const r = radiusAt(u);
+      const m = Math.random();
+      let ang, rad;
+      if (m < .55) {            // 螺旋丝带上的粒子
+        ang = u * SPIRAL_TURNS * TAU + Math.floor(Math.random() * 3) * TAU / 3 + rand(-.32, .32);
+        rad = r * rand(.9, 1.03);
+      } else if (m < .86) {     // 表面
+        ang = Math.random() * TAU;
+        rad = r * (.4 + .6 * Math.sqrt(Math.random()));
+      } else {                  // 内部
+        ang = Math.random() * TAU;
+        rad = r * Math.random() * .62;
+      }
+      tx[i] = rad * Math.cos(ang);
+      tz[i] = rad * Math.sin(ang);
+      ty[i] = Y0 + TREE_H * (1 - u) + rand(-.03, .03);
+      // 出发位置：远处的漩涡雾
+      const th = Math.random() * TAU, ph = Math.acos(rand(-1, 1)), dist = rand(3.2, 9);
+      sx0[i] = Math.sin(ph) * Math.cos(th) * dist;
+      sy0[i] = Math.cos(ph) * dist * .7 + rand(-1, 2);
+      sz0[i] = Math.sin(ph) * Math.sin(th) * dist;
+      dly[i] = Math.random() * 2.0;
+      dur[i] = rand(1.9, 2.9);
+      pbig[i] = Math.random() < .06 ? 1 : 0;
+      psz[i] = pbig[i] ? rand(2.2, 3.6) : rand(.6, 1.5);
+      pph[i] = Math.random() * TAU;
+      const dx = rand(-1, 1), dy = rand(-.6, 1), dz = rand(-1, 1);
+      const dl = Math.hypot(dx, dy, dz) || 1, sp = rand(.6, 1.8);
+      pex[i] = dx / dl * sp; pey[i] = dy / dl * sp; pez[i] = dz / dl * sp;
+    }
+    bs[b + 1] = idx;
+  }
+  bs[5] = N;
+
+  // 地面涟漪粒子
+  gr = new Float32Array(GN); ga = new Float32Array(GN); gs = new Float32Array(GN);
+  for (let i = 0; i < GN; i++) {
+    if (Math.random() < .78) {
+      const k = Math.floor(Math.pow(Math.random(), .8) * 18);
+      gr[i] = .42 + k * .2 + rand(-.06, .06);
+    } else {
+      gr[i] = rand(.35, 4.0);
+    }
+    ga[i] = Math.random() * TAU;
+    gs[i] = rand(.6, 1.6);
+  }
+
+  // 丝带
+  RN = 380;
+  rib = [makeRibbon(0, 1.06), makeRibbon(Math.PI, .94)];
+  rsx = new Float32Array(RN); rsy = new Float32Array(RN); rsz = new Float32Array(RN);
+
+  // 彩球
+  orns = [];
+  for (let j = 0; j < 30; j++) {
+    const u = rand(.1, .93), ang = Math.random() * TAU, r = radiusAt(u) * 1.04;
+    const kr = Math.random();
+    orns.push({
+      x: r * Math.cos(ang), z: r * Math.sin(ang), y: Y0 + TREE_H * (1 - u),
+      t: 5.0 + rand(0, 2.3), ph: Math.random() * TAU, sz: rand(0, 4),
+      k: kr < .38 ? 0 : kr < .72 ? 1 : 2
+    });
+  }
+}
+let gr, ga, gs, RN = 0, rib, rsx, rsy, rsz, orns;
+
+function makeRibbon(phase, rs) {
+  const x = new Float32Array(RN), y = new Float32Array(RN), z = new Float32Array(RN);
+  for (let k = 0; k < RN; k++) {
+    const u = k / (RN - 1);
+    const r = (R0 * Math.pow(Math.max(u, .001), .92) * rs) + .02;
+    const a = u * SPIRAL_TURNS * TAU + phase;
+    x[k] = r * Math.cos(a);
+    z[k] = r * Math.sin(a);
+    y[k] = Y0 + TREE_H * (1 - u);
+  }
+  return { x, y, z };
+}
+
+/* =====================================================
+   星空 / 雪 / 火花
+===================================================== */
+let SN = 0, stars;
+function buildStars() {
+  SN = Math.round(clamp(W * H / 1700, 380, 1100));
+  stars = {
+    x: new Float32Array(SN), y: new Float32Array(SN), z: new Float32Array(SN),
+    ph: new Float32Array(SN), k: new Uint8Array(SN)
+  };
+  const asp = W / H;
+  for (let i = 0; i < SN; i++) {
+    stars.x[i] = rand(-1, 1) * Math.max(asp, 1) * 1.25;
+    stars.y[i] = rand(-1, 1) * Math.max(1 / asp, 1) * 1.25;
+    stars.z[i] = rand(.08, 1);
+    stars.ph[i] = Math.random() * TAU;
+    stars.k[i] = Math.random() < .22 ? 1 : 0;
+  }
+}
+
+let flakes = [];
+function buildSnow() {
+  const n = Math.round(clamp(W / 6, 90, 260));
+  flakes = [];
+  for (let i = 0; i < n; i++) {
+    flakes.push({ x: Math.random(), y: Math.random(), d: Math.pow(Math.random(), 1.4) * .85 + .15, ph: Math.random() * TAU });
+  }
+}
+let sparks = [];
+function burstSparks(x, y) {
+  for (let i = 0; i < 26; i++) {
+    const a = Math.random() * TAU, s = rand(30, 190);
+    sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 30, life: 0, max: rand(.7, 1.4), s: rand(5, 13) });
+  }
+}
+
+/* =====================================================
+   尺寸
+===================================================== */
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  canvas.width = Math.round(W * DPR);
+  canvas.height = Math.round(H * DPR);
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
+  ppu = Math.min(H * .19, W * .30);
+  f = ppu * CAM;
+  cx = W / 2; cy = H * .555;
+  buildStars();
+  buildSnow();
+}
+
+/* =====================================================
+   投影
+===================================================== */
+let CY = 1, SY = 0, CP = 1, SP = 0, CD = CAM;
+let _x = 0, _y = 0, _s = 1, _z1 = 0;
+function proj(x, y, z) {
+  const x1 = x * CY + z * SY, z1 = -x * SY + z * CY;
+  const y1 = y * CP + z1 * SP;
+  const z2 = CD - y * SP + z1 * CP;
+  const sc = f / z2;
+  _x = cx + x1 * sc; _y = cy - y1 * sc; _s = sc / ppu; _z1 = z1;
+}
+
+/* =====================================================
+   状态与指针
+===================================================== */
+let state = 'intro';
+let clock = 0, introStart = -.5, burstT = 0, blessStarted = false, heroShown = false, startShown = false;
+let px = 0, py = 0, pxT = 0, pyT = 0;
+let last = 0;
+
+const hero = document.getElementById('hero');
+const startEl = document.getElementById('start');
+const startBtn = document.getElementById('startBtn');
+const stage = document.getElementById('stage');
+const musicBtn = document.getElementById('music');
+const replayBtn = document.getElementById('replay');
+
+function setPointer(cxp, cyp) {
+  pxT = clamp(cxp / W * 2 - 1, -1, 1);
+  pyT = clamp(cyp / H * 2 - 1, -1, 1);
+}
+window.addEventListener('pointermove', e => setPointer(e.clientX, e.clientY), { passive: true });
+window.addEventListener('pointerdown', e => {
+  setPointer(e.clientX, e.clientY);
+  if (e.target.closest && e.target.closest('button, .wrap')) return;
+  burstSparks(e.clientX, e.clientY);
+}, { passive: true });
+
+/* =====================================================
+   绘制：星空
+===================================================== */
+function drawStars(dt, T, warp) {
+  const speed = .011 + warp * .55;
+  const ox = px * .22 + Math.sin(clock * .05) * .08;
+  const oy = py * .14 + Math.cos(clock * .04) * .05;
+  const roll = clock * .008 + px * .04;
+  const cr = Math.cos(roll), sr = Math.sin(roll);
+  const half = H * .5, sx = W / 2, sy = H / 2;
+  const asp = W / H;
+  for (let pass = 0; pass < 2; pass++) {
+    ctx.fillStyle = pass === 0 ? 'rgb(236,244,255)' : 'rgb(170,208,255)';
+    for (let i = 0; i < SN; i++) {
+      if (stars.k[i] !== pass) continue;
+      let z = stars.z[i] - speed * dt;
+      if (z < .07) {
+        z = 1;
+        stars.x[i] = rand(-1, 1) * Math.max(asp, 1) * 1.25;
+        stars.y[i] = rand(-1, 1) * Math.max(1 / asp, 1) * 1.25;
+      }
+      stars.z[i] = z;
+      const x = stars.x[i] - ox, y = stars.y[i] - oy;
+      const xr = x * cr - y * sr, yr = x * sr + y * cr;
+      const X = sx + xr / z * half, Y = sy + yr / z * half;
+      if (X < -20 || X > W + 20 || Y < -20 || Y > H + 20) continue;
+      const near = 1 - z;
+      const tw = .72 + .28 * Math.sin(clock * 1.6 + stars.ph[i]);
+      const a = (.28 + .72 * near) * tw;
+      const s = .6 + near * 1.9 + warp * near * 2;
+      ctx.globalAlpha = a;
+      if (pass === 1 && near > .55) {
+        const g = s * 6;
+        ctx.drawImage(spBlue, X - g / 2, Y - g / 2, g, g);
+      } else {
+        ctx.fillRect(X - s / 2, Y - s / 2, s, s);
+      }
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+
+/* =====================================================
+   绘制：雪
+===================================================== */
+function drawSnow(dt, T) {
+  const wind = px * .012;
+  for (let i = 0; i < flakes.length; i++) {
+    const fl = flakes[i];
+    fl.y += dt * (.035 + .11 * fl.d);
+    fl.x += dt * (wind * fl.d + .003 * fl.d);
+    if (fl.y > 1.05) { fl.y = -.05; fl.x = Math.random(); }
+    if (fl.x > 1.05) fl.x = -.05;
+    if (fl.x < -.05) fl.x = 1.05;
+    const X = fl.x * W + Math.sin(clock * .7 + fl.ph) * 14 * fl.d;
+    const Y = fl.y * H;
+    const s = 2.2 + fl.d * fl.d * 11 + (fl.d > .92 ? 8 : 0);
+    ctx.globalAlpha = (.22 + .5 * fl.d) * (fl.d > .92 ? .55 : 1);
+    ctx.drawImage(spWhite, X - s, Y - s, s * 2, s * 2);
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawSparks(dt) {
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const p = sparks[i];
+    p.life += dt;
+    if (p.life >= p.max) { sparks.splice(i, 1); continue; }
+    p.vy += 120 * dt; p.vx *= .985;
+    p.x += p.vx * dt; p.y += p.vy * dt;
+    const k = 1 - p.life / p.max;
+    ctx.globalAlpha = k * .9;
+    const s = p.s * (.5 + k);
+    ctx.drawImage(i % 3 === 0 ? spBlue : spWhite, p.x - s, p.y - s, s * 2, s * 2);
+  }
+  ctx.globalAlpha = 1;
+}
+
+/* =====================================================
+   绘制：地面涟漪
+===================================================== */
+function drawGround(T, e) {
+  const am = 1 - clamp(e * 1.2, 0, 1);
+  if (am <= .002) return;
+  ctx.fillStyle = 'rgb(186,220,255)';
+  ctx.globalAlpha = .55 * am;
+  for (let i = 0; i < GN; i++) {
+    const gp = (T - 3.0 - gr[i] * .5) / 2.6;
+    if (gp <= 0) continue;
+    const ge = gp > 1 ? 1 : gp;
+    const eg = 1 - Math.pow(1 - ge, 3);
+    const r0 = gr[i];
+    const r = r0 * eg * (1 + e * 1.4);
+    const a = ga[i] + T * .06 / (.7 + r0 * .6);
+    const x = r * Math.cos(a), z = r * Math.sin(a);
+    const y = GY + .06 * Math.sin(r0 * 4.5 - T * 1.8) * eg - e * e * .8 * (i % 3);
+    proj(x, y, z);
+    const s = gs[i] * _s * (.5 + .5 * eg);
+    ctx.fillRect(_x - s * .5, _y - s * .5, s, s);
+  }
+  ctx.globalAlpha = 1;
+}
+
+/* =====================================================
+   绘制：丝带
+===================================================== */
+function drawRibbon(T, e) {
+  const am = 1 - clamp(e * 1.3, 0, 1);
+  if (am <= .002) return;
+  const prog = easeInOut(clamp(T / 3.4, 0, 1));
+  const n = Math.floor(prog * (RN - 1));
+  if (n < 2) return;
+  ctx.lineCap = 'round';
+  const hl = (T * .13) % 1;
+  for (let s = 0; s < rib.length; s++) {
+    const R = rib[s], sc = s === 0 ? 1 : .5;
+    for (let k = 0; k <= n; k++) {
+      proj(R.x[k], R.y[k], R.z[k]);
+      rsx[k] = _x; rsy[k] = _y; rsz[k] = _z1;
+    }
+    for (let k = 1; k <= n; k++) {
+      const u = k / (RN - 1);
+      const depthA = clamp(.62 - rsz[k] * .22, .16, .95);
+      const d = Math.abs(u - hl);
+      const h = d < .07 ? (1 - d / .07) : 0;
+      let a = (depthA * .6 + h * .55) * am * sc;
+      if (prog < 1 && n - k < 16) a += (1 - (n - k) / 16) * .4;
+      if (a < .01) continue;
+      ctx.strokeStyle = 'rgba(208,232,255,' + clamp(a, 0, 1).toFixed(3) + ')';
+      ctx.lineWidth = (s === 0 ? 1.5 : 1) * (.7 + .5 * clamp(.6 - rsz[k] * .2, .3, 1.1));
+      ctx.beginPath();
+      ctx.moveTo(rsx[k - 1], rsy[k - 1]);
+      ctx.lineTo(rsx[k], rsy[k]);
+      ctx.stroke();
+    }
+    if (s === 0 && prog < 1) { // 笔尖光点
+      const g = 26 * _s * 1.0;
+      ctx.globalAlpha = 1;
+      ctx.drawImage(spWhite, rsx[n] - g, rsy[n] - g, g * 2, g * 2);
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+
+/* =====================================================
+   绘制：粒子树
+===================================================== */
+function drawTree(T, e) {
+  const am = 1 - clamp(e * 1.15, 0, 1);
+  if (am <= .002) return;
+  const cyaw = CY, syaw = SY, cp = CP, sp = SP, camD = CD;
+  const TS = 2.1; // 聚合开始时间
+  const burstK = e * 2.2;
+  for (let b = 0; b < 5; b++) {
+    ctx.fillStyle = BCOL[b];
+    ctx.globalAlpha = BALPHA[b] * am;
+    const sprite = b === 2 ? spBlue : b === 4 ? spGold : spWhite;
+    const end = bs[b + 1];
+    for (let i = bs[b]; i < end; i++) {
+      let p = (T - TS - dly[i]) / dur[i];
+      if (p <= 0) continue;
+      if (p > 1) p = 1;
+      const k = Math.pow(1 - p, 3);
+      let x = tx[i] + (sx0[i] - tx[i]) * k;
+      let y = ty[i] + (sy0[i] - ty[i]) * k;
+      let z = tz[i] + (sz0[i] - tz[i]) * k;
+      if (k > 0) {
+        const sa = k * 2.6, cs = Math.cos(sa), sn = Math.sin(sa);
+        const xx = x * cs - z * sn;
+        z = x * sn + z * cs; x = xx;
+      }
+      if (burstK > 0) { x += pex[i] * burstK; y += pey[i] * burstK; z += pez[i] * burstK; }
+      const x1 = x * cyaw + z * syaw, z1 = -x * syaw + z * cyaw;
+      const y1 = y * cp + z1 * sp;
+      const z2 = camD - y * sp + z1 * cp;
+      if (z2 < .4) continue;
+      const sc = f / z2;
+      const X = cx + x1 * sc, Y = cy - y1 * sc;
+      const tw = .75 + .25 * Math.sin(T * 3 + pph[i]);
+      const grow = .25 + .75 * (p * 3 > 1 ? 1 : p * 3);
+      const s = psz[i] * (sc / ppu) * grow * tw;
+      if (pbig[i]) {
+        const g = s * 6;
+        ctx.drawImage(sprite, X - g / 2, Y - g / 2, g, g);
+      } else {
+        const s2 = s < .55 ? .55 : s;
+        ctx.fillRect(X - s2 * .5, Y - s2 * .5, s2, s2);
+      }
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawOrnaments(T, e) {
+  const am = 1 - clamp(e * 1.15, 0, 1);
+  if (am <= .002) return;
+  for (let j = 0; j < orns.length; j++) {
+    const o = orns[j];
+    const p = clamp((T - o.t) / .9, 0, 1);
+    if (p <= 0) continue;
+    const pop = easeOutBack(p);
+    proj(o.x, o.y + Math.sin(T * 1.3 + o.ph) * .02, o.z);
+    const alpha = clamp(.78 - _z1 * .3, .28, 1) * am;
+    const size = (8 + o.sz) * _s * pop * (1 + e * 2);
+    const spr = o.k === 0 ? spRed : o.k === 1 ? spGold : spSilver;
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(spr, _x - size, _y - size, size * 2, size * 2);
+    ctx.globalAlpha = alpha * .9;
+    ctx.drawImage(spWhite, _x - size * .3, _y - size * .3, size * .6, size * .6);
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawTopper(T, e) {
+  const am = 1 - clamp(e * 1.15, 0, 1);
+  const p = clamp((T - 5.0) / 1.0, 0, 1);
+  if (am <= .002 || p <= 0) return;
+  proj(0, Y0 + TREE_H + .03, 0);
+  const pulse = .86 + .14 * Math.sin(T * 2.4);
+  const s = 36 * _s * p * pulse * (1 + e * 3);
+  ctx.globalAlpha = am;
+  ctx.drawImage(spBlue, _x - s * 1.6, _y - s * 1.6, s * 3.2, s * 3.2);
+  ctx.drawImage(spWhite, _x - s, _y - s, s * 2, s * 2);
+  const L = 28 * _s * p * pulse;
+  ctx.strokeStyle = 'rgba(228,242,255,.9)';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(_x - L, _y); ctx.lineTo(_x + L, _y);
+  ctx.moveTo(_x, _y - L * 1.3); ctx.lineTo(_x, _y + L * 1.3);
+  const d = L * .55;
+  ctx.moveTo(_x - d, _y - d); ctx.lineTo(_x + d, _y + d);
+  ctx.moveTo(_x - d, _y + d); ctx.lineTo(_x + d, _y - d);
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+}
+
+/* =====================================================
+   主循环
+===================================================== */
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (!last) last = now;
+  let dt = (now - last) / 1000; last = now;
+  if (dt > .05) dt = .05; if (dt < 0) dt = 0;
+  clock += dt;
+  px += (pxT - px) * Math.min(1, dt * 3);
+  py += (pyT - py) * Math.min(1, dt * 3);
+  const T = clock - introStart;
+
+  if (state === 'intro') {
+    if (T > 4.0 && !heroShown) { heroShown = true; hero.classList.add('show'); }
+    if (T > 7.6 && !startShown) { startShown = true; startEl.classList.add('show'); }
+  }
+  let e = 0, warp = 0;
+  if (state === 'burst') {
+    burstT += dt;
+    const k = clamp(burstT / 2.0, 0, 1);
+    e = easeInOut(k);
+    warp = Math.sin(k * Math.PI);
+    if (burstT > 1.1 && !blessStarted) {
+      blessStarted = true;
+      document.body.classList.add('s-bless');
+      startBlessings();
+    }
+    if (burstT >= 2.0) state = 'bless';
+  }
+  if (state === 'bless') e = 1;
+
+  // 相机
+  const yaw = T * .22 + px * .5 + e * 1.2;
+  const pitch = .2 + py * .08 - e * .1;
+  CY = Math.cos(yaw); SY = Math.sin(yaw);
+  CP = Math.cos(pitch); SP = Math.sin(pitch);
+  CD = CAM - e * 2.6;
+
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'lighter';
+
+  drawStars(dt, T, warp);
+  if (state !== 'bless') {
+    const am = 1 - clamp(e * 1.2, 0, 1);
+    const gl = .11 * am * clamp((T - 3) / 3, 0, 1);
+    if (gl > .002) {
+      const gs2 = ppu * 4.4;
+      ctx.globalAlpha = gl;
+      ctx.drawImage(spBlue, cx - gs2 / 2, cy - gs2 * .55, gs2, gs2);
+      ctx.globalAlpha = 1;
+    }
+    drawGround(T, e);
+    drawTree(T, e);
+    drawRibbon(T, e);
+    drawOrnaments(T, e);
+    drawTopper(T, e);
+  }
+  drawSnow(dt, T);
+  drawSparks(dt);
+  ctx.globalCompositeOperation = 'source-over';
+}
+
+/* =====================================================
+   祝福弹窗
+===================================================== */
+const WISHES = [
+  '圣诞快乐，2510 班的你们闪闪发光',
+  '愿所有努力，都有回响',
+  '愿你期末稳稳上岸，满分满格',
+  '冬天很冷，愿你有热饮、暖阳和好心情',
+  '愿你熬过的每个晚自习，都变成星光',
+  '愿作业少一点，睡眠多一点',
+  '愿我们的小目标，都悄悄实现',
+  '平安夜平安，每一天都平安',
+  '愿你被世界温柔以待，也永远保持善良',
+  '愿难题迎刃而解，选择题全对',
+  '愿你笑容常在，烦恼像雪一样融化',
+  '愿友谊长长久久，明年的我们更好',
+  '愿你所求皆如愿，所行皆坦途',
+  '愿每个清晨都有好心情',
+  '愿你不负韶华，不负热爱',
+  '愿考试全会，蒙的全对',
+  '愿你拥有想要的未来，也拥有现在的快乐',
+  '愿你在冬夜里遇见光，在人群中被爱',
+  '愿大家身体健康，早睡不熬夜',
+  '愿 2510 班，永远热气腾腾、热爱生活',
+  '愿你有梦可追，有人同行',
+  '愿雪落满肩，你心里仍有光',
+  '圣诞老人已收到你的愿望清单',
+  '愿你每天都有一点小幸运',
+  '愿你的青春，既热烈又自由',
+  '先把快乐收下，再迎接新的一年'
+];
+const ICONS = ['❄', '✦', '❅', '✧', '❆'];
+let cards = [];
+let runId = 0;
+
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+
+function addCard(text, no) {
+  const cw = W < 560 ? Math.min(W * .45, 192) : clamp(W * .17, 210, 272);
+  const wrap = document.createElement('div');
+  wrap.className = 'wrap';
+  wrap.style.width = cw + 'px';
+  wrap.style.left = '0px'; wrap.style.top = '0px';
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.style.setProperty('--fd', (-Math.random() * 5).toFixed(2) + 's');
+  const tag = document.createElement('span');
+  tag.className = 'tag';
+  tag.textContent = ICONS[no % ICONS.length] + '  Wish ' + pad2(no);
+  const txt = document.createElement('div');
+  txt.className = 'txt';
+  txt.textContent = text;
+  card.appendChild(tag); card.appendChild(txt);
+  wrap.appendChild(card);
+  stage.appendChild(wrap);
+  const ch = wrap.offsetHeight || 92;
+
+  const minX = 10, maxX = Math.max(minX, W - cw - 10);
+  const minY = 62, maxY = Math.max(minY, H - ch - 18);
+  let best = null, bestScore = -1;
+  for (let t = 0; t < 20; t++) {
+    const x = rand(minX, maxX), y = rand(minY, maxY);
+    const ccx = x + cw / 2, ccy = y + ch / 2;
+    let md = 1e9;
+    for (let i = 0; i < cards.length; i++) {
+      const c = cards[i];
+      const dx = (ccx - c.cx) / 1.35, dy = ccy - c.cy; // 横向权重更低：卡片更宽
+      const d = Math.hypot(dx, dy);
+      if (d < md) md = d;
+    }
+    if (md > bestScore) { bestScore = md; best = { x, y, cx: ccx, cy: ccy }; }
+  }
+  const rot = rand(-4, 4).toFixed(2) + 'deg';
+  wrap.style.left = best.x + 'px';
+  wrap.style.top = best.y + 'px';
+  wrap.style.setProperty('--r', rot);
+  const rec = { el: wrap, cx: best.cx, cy: best.cy };
+  cards.push(rec);
+  requestAnimationFrame(() => wrap.classList.add('in'));
+  wrap.addEventListener('click', ev => {
+    burstSparks(ev.clientX, ev.clientY);
+    dismiss(rec);
+  });
+
+  const cw2 = cw, max = clamp(Math.round(W * H / (cw2 * ch * 2.1)), 6, 22);
+  while (cards.length > max) dismiss(cards[0]);
+}
+
+function dismiss(rec) {
+  const i = cards.indexOf(rec);
+  if (i >= 0) cards.splice(i, 1);
+  rec.el.classList.remove('in');
+  rec.el.classList.add('out');
+  setTimeout(() => { if (rec.el.parentNode) rec.el.parentNode.removeChild(rec.el); }, 800);
+}
+
+function startBlessings() {
+  const id = ++runId;
+  const seq = shuffle(WISHES.slice());
+  let i = 0;
+  const spawn = () => {
+    if (id !== runId) return;
+    if (i >= seq.length) {
+      setTimeout(() => { if (id === runId) showFinale(); }, 3600);
+      return;
+    }
+    addCard(seq[i], i + 1);
+    i++;
+    setTimeout(spawn, i < 12 ? 460 : 950);
+  };
+  setTimeout(spawn, 300);
+}
+
+function showFinale() {
+  stage.classList.add('finale');
+  const wrap = document.createElement('div');
+  wrap.className = 'wrap final';
+  wrap.style.setProperty('--r', '0deg');
+  const box = document.createElement('div');
+  box.className = 'card big';
+  box.innerHTML =
+    '<div class="fin-script">Merry Christmas</div>' +
+    '<div class="fin-to">致 2510 班全体成员</div>' +
+    '<p class="fin-msg">愿你们在新的一年里，心中有光，脚下有路，<br>所爱皆平安，所盼皆如愿。</p>' +
+    '<div class="fin-sign">—— Yohan Zhang</div>' +
+    '<div class="fin-act"><button class="pill" type="button" id="again">再看一遍</button></div>';
+  wrap.appendChild(box);
+  stage.appendChild(wrap);
+  requestAnimationFrame(() => wrap.classList.add('in'));
+  const again = box.querySelector('#again');
+  again.addEventListener('click', replay);
+}
+
+/* =====================================================
+   控制
+===================================================== */
+startBtn.addEventListener('click', () => {
+  if (state !== 'intro') return;
+  state = 'burst';
+  burstT = 0;
+  blessStarted = false;
+  document.body.classList.add('s-burst');
+  startEl.classList.remove('show');
+  if (!Music.muted && !Music.running) { Music.start(); syncMusic(); }
+});
+
+function replay() {
+  runId++;
+  cards = [];
+  stage.innerHTML = '';
+  stage.classList.remove('finale');
+  sparks = [];
+  state = 'intro';
+  introStart = clock;
+  burstT = 0;
+  blessStarted = false;
+  heroShown = false;
+  startShown = false;
+  document.body.classList.remove('s-burst', 's-bless');
+  hero.classList.remove('show');
+  startEl.classList.remove('show');
+}
+replayBtn.addEventListener('click', replay);
+
+function syncMusic() { musicBtn.textContent = Music.running ? '音乐 · 开' : '音乐 · 关'; }
+musicBtn.addEventListener('click', () => {
+  if (Music.running) { Music.stop(); Music.muted = true; }
+  else { Music.muted = false; Music.start(); }
+  syncMusic();
+});
+
+/* =====================================================
+   音乐：WebAudio 合成八音盒（无需外部文件）
+===================================================== */
+const Music = (() => {
+  let ac = null, master = null, delay = null, timer = null, nextT = 0, idx = 0;
+  const BEAT = .62;
+  const MEL = [
+    [62,1],
+    [67,1],[67,.5],[69,.5],[67,.5],[66,.5],
+    [64,1],[64,1],[64,1],
+    [69,1],[69,.5],[71,.5],[69,.5],[67,.5],
+    [66,1],[62,1],[62,1],
+    [71,1],[71,.5],[72,.5],[71,.5],[69,.5],
+    [67,1],[64,1],[62,.5],[62,.5],
+    [64,1],[69,1],[66,1],
+    [67,2]
+  ];
+  const freq = m => 440 * Math.pow(2, (m - 69) / 12);
+  function note(m, t, d) {
+    const len = Math.max(d * BEAT * 1.8, 1.1);
+    const g = ac.createGain();
+    const o = ac.createOscillator(), o2 = ac.createOscillator(), g2 = ac.createGain();
+    o.type = 'sine'; o.frequency.value = freq(m);
+    o2.type = 'triangle'; o2.frequency.value = freq(m + 12);
+    g2.gain.value = .16;
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.linearRampToValueAtTime(.3, t + .015);
+    g.gain.exponentialRampToValueAtTime(.0001, t + len);
+    o.connect(g); o2.connect(g2); g2.connect(g);
+    g.connect(master); g.connect(delay);
+    o.start(t); o2.start(t);
+    o.stop(t + len + .05); o2.stop(t + len + .05);
+  }
+  function tick() {
+    if (!ac) return;
+    while (nextT < ac.currentTime + .8) {
+      const n = MEL[idx];
+      note(n[0], nextT, n[1]);
+      nextT += n[1] * BEAT;
+      idx++;
+      if (idx >= MEL.length) { idx = 0; nextT += BEAT * 1.5; }
+    }
+  }
+  const api = {
+    running: false,
+    muted: false,
+    start() {
+      try {
+        if (!ac) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return false;
+          ac = new AC();
+          master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
+          delay = ac.createDelay(1.0); delay.delayTime.value = .36;
+          const fb = ac.createGain(); fb.gain.value = .38;
+          const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2800;
+          const wet = ac.createGain(); wet.gain.value = .5;
+          delay.connect(lp); lp.connect(fb); fb.connect(delay); lp.connect(wet); wet.connect(master);
+        }
+        if (ac.resume) ac.resume();
+        master.gain.cancelScheduledValues(ac.currentTime);
+        master.gain.setTargetAtTime(.55, ac.currentTime, .4);
+        nextT = ac.currentTime + .15; idx = 0;
+        clearInterval(timer);
+        timer = setInterval(tick, 150);
+        api.running = true;
+        return true;
+      } catch (err) { api.running = false; return false; }
+    },
+    stop() {
+      try {
+        clearInterval(timer);
+        if (ac && master) {
+          master.gain.cancelScheduledValues(ac.currentTime);
+          master.gain.setTargetAtTime(0, ac.currentTime, .2);
+        }
+      } catch (err) { /* ignore */ }
+      api.running = false;
+    }
+  };
+  return api;
+})();
+
+/* =====================================================
+   启动
+===================================================== */
+window.addEventListener('resize', () => { resize(); });
+resize();
+buildTree();
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
